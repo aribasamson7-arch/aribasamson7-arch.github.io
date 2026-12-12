@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /update.html
+
+Sitemap: https://aribasamson7-arch.github.io/sitemap.xml
