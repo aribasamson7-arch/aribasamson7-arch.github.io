@@ -111,7 +111,7 @@ const PROJECTS = [
     tags: ["HTML", "CSS", "JavaScript"],
     live: "https://aribasamson7-arch.github.io/sams_study_tracker/",
     code: "https://github.com/aribasamson7-arch/sams_study_tracker",
-    image: "images/study-tracker.jpg"
+    image: "study-tracker.jpg"
   }
   // Example for later:
   // {
