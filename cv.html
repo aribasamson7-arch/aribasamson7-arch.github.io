@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samson-Ariba-CV</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---------- screen: the CV shown as a sheet of paper ---------- */
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9e7f5;color:#1d1b2e;font:14px/1.5 Inter,Arial,sans-serif}
+  .bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:12px 16px;background:#3b2fd6;color:#fff}
+  .bar button,.bar a{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .bar button{background:#c6f432;color:#15132a}
+  .bar a{color:#fff;border:2px solid #ffffff66}
+  .bar small{flex-basis:100%;text-align:center;color:#dcd9ff;font-size:13px}
+  .bar :focus-visible{outline:3px solid #c6f432;outline-offset:2px}
+  .page{width:min(210mm,100% - 24px);margin:20px auto 40px;background:#fff;padding:16mm 16mm 14mm;box-shadow:0 10px 40px #2a20a826}
+  @media(max-width:600px){.page{padding:22px 18px}}
+
+  /* ---------- the CV itself ---------- */
+  header{border-bottom:3px solid #3b2fd6;padding-bottom:12px;margin-bottom:14px}
+  h1{font:700 30px/1.1 Sora,Arial,sans-serif;margin:0;color:#15132a;letter-spacing:-.01em}
+  .role{font:600 15px Sora,Arial,sans-serif;color:#3b2fd6;margin:4px 0 10px}
+  .contact{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:13px;color:#3e3b55}
+  .contact b{font-weight:600;color:#15132a}
+  .contact a{color:inherit;text-decoration:none}
+  h2{font:700 12.5px Sora,Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#3b2fd6;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid #e4e2f2}
+  p{margin:0 0 6px}
+  .item{margin-bottom:10px;break-inside:avoid}
+  .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .row h3{font:600 14.5px Inter,Arial,sans-serif;margin:0;color:#15132a}
+  .row .when{font-size:13px;color:#5d5a72;white-space:nowrap}
+  .sub{color:#3e3b55;font-style:italic;font-size:13.5px}
+  .muted{color:#5d5a72}
+  .links{font-size:13px;color:#3b2fd6;margin-top:2px}
+  .links a{color:inherit;text-decoration:none;margin-right:12px}
+  .skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px}
+  @media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}}
+  .sk{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #d8d5ea;padding:3px 0;break-inside:avoid}
+  .sk span{color:#5d5a72;font-size:13px;white-space:nowrap}
+  .gl{font-weight:600;font-size:13px;color:#15132a;margin:6px 0 2px}
+  ul.list{margin:0;padding-left:18px}
+  ul.list li{margin-bottom:4px}
+  footer{margin-top:18px;padding-top:8px;border-top:1px solid #e4e2f2;font-size:12px;color:#7a7792;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+  /* ---------- print / Save as PDF: a clean A4 page ---------- */
+  @page{size:A4;margin:14mm 15mm}
+  @media print{
+    body{background:#fff}
+    .bar{display:none}
+    .page{width:auto;margin:0;padding:0;box-shadow:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button type="button" id="dl">Download PDF</button>
+  <a href="index.html">Back to portfolio</a>
+  <small>In the window that opens, choose "Save as PDF" as the printer, then Save.</small>
+</div>
+
+<article class="page" id="cv"></article>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+/* This CV is a one-page summary of your portfolio.
+   It reads data.js (the same file as the portfolio), so when you update
+   data.js, the CV updates by itself. */
+const cv = document.getElementById("cv");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const niceDate = (d) => {
+  if (!d) return "";
+  const [y, m] = String(d).split("-");
+  return m ? new Date(+y, +m - 1, 1).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : y;
+};
+const sortKey = (d) => String(d || "0000").padEnd(7, "-00").replace("--00", "-00");
+const newestFirst = (list, key) => [...list].sort((a, b) => sortKey(b[key]).localeCompare(sortKey(a[key])));
+const short = (url) => String(url).replace(/^https?:\/\//, "").replace(/\/$/, "");
+const LEVELS = ["", "Just started", "Beginner", "Improving", "Confident", "Advanced"];
+
+function buildCV() {
+  // ---------- read data.js (works with old and new versions of the file) ----------
+  if (typeof PROFILE === "undefined") throw new Error("data.js was not found. Make sure cv.html and data.js are in the same folder.");
+  const P = PROFILE;
+  const skills = typeof SKILLS !== "undefined" ? SKILLS : [];
+  const projectsData = typeof PROJECTS !== "undefined" ? PROJECTS : [];
+  const milestones = typeof MILESTONES !== "undefined" ? MILESTONES : [];
+  let educationData = typeof EDUCATION !== "undefined" ? EDUCATION : [];
+  if (!educationData.length && P.facts) {          // older data.js: use the "Studying" and "University" facts
+    const fact = (label) => (P.facts.find((f) => f.label === label) || {}).value;
+    if (fact("University")) educationData = [{ school: fact("University"), course: fact("Studying") || "", start: "", end: "Present" }];
+  }
+  const phoneDigits = Array.isArray(P.phone) ? P.phone.join("") : String(P.phone || "").replace(/\D/g, "");
+  const phone = Array.isArray(P.phone) ? "+" + P.phone.join(" ") : (P.phoneDisplay || P.phone || "");
+  const email = Array.isArray(P.email) ? P.email.join("@") : (P.email || "");
+  const website = P.website || (P.github ? "https://" + P.github + ".github.io" : "");
+  const location = P.location || ((P.facts || []).find((f) => f.label === "Based in") || {}).value || "";
+
+  // ---------- professional summary: your About text ----------
+  const summary = (P.about && P.about.length ? P.about : [P.intro || ""]).join(" ");
+
+  // ---------- skills ----------
+  const skillGroup = (type, title) => {
+    const list = skills.filter((s) => (s.type || "code") === type).sort((a, b) => b.level - a.level);
+    if (!list.length) return "";
+    return '<div><div class="gl">' + title + "</div>" + list.map((s) =>
+      '<div class="sk"><b>' + esc(s.name) + "</b><span>" + LEVELS[Math.max(1, Math.min(5, s.level || 1))] + "</span></div>"
+    ).join("") + "</div>";
+  };
+
+  // ---------- projects ----------
+  const projects = newestFirst(projectsData, "date").map((p) =>
+    '<div class="item"><div class="row"><h3>' + esc(p.title) + ' <span class="muted">· ' + esc(p.type || "Project") + '</span></h3><span class="when">' + niceDate(p.date) + "</span></div>" +
+    "<p>" + esc(p.description) + "</p>" +
+    (p.tags && p.tags.length ? '<p class="muted"><b>Tools:</b> ' + p.tags.map(esc).join(", ") + "</p>" : "") +
+    ((p.live || p.code) ? '<div class="links">' +
+      (p.live ? '<a href="' + esc(p.live) + '">Live: ' + esc(short(p.live)) + "</a>" : "") +
+      (p.code ? '<a href="' + esc(p.code) + '">Code: ' + esc(short(p.code)) + "</a>" : "") + "</div>" : "") +
+    "</div>"
+  ).join("");
+
+  // ---------- education ----------
+  const education = newestFirst(educationData, "start").map((e) => {
+    const end = /^\d{4}/.test(e.end || "") ? niceDate(e.end) : (e.end || "Present");
+    const when = e.start ? niceDate(e.start) + " – " + end : end;
+    return '<div class="item"><div class="row"><h3>' + esc(e.course) + '</h3><span class="when">' + esc(when) + "</span></div>" +
+      '<div class="sub">' + esc(e.school) + (location ? ", " + esc(location) : "") + "</div>" +
+      (e.note ? "<p>" + esc(e.note) + "</p>" : "") + "</div>";
+  }).join("");
+
+  // ---------- achievements: milestones + skills started ----------
+  const achievements = newestFirst([
+    ...milestones.map((m) => ({ date: m.date, text: m.title + (m.text ? ". " + m.text : "") })),
+    ...skills.filter((s) => s.started).map((s) => ({ date: s.started, text: "Started learning " + s.name + (s.note ? ". " + s.note : "") }))
+  ], "date");
+
+  // ---------- last updated ----------
+  const allDates = [...projectsData.map((p) => p.date), ...milestones.map((m) => m.date), ...educationData.map((e) => e.start), ...skills.map((s) => s.started)].filter(Boolean);
+  const latest = allDates.sort((a, b) => sortKey(b).localeCompare(sortKey(a)))[0];
+
+  // ---------- put it all on the page ----------
+  cv.innerHTML =
+    "<header><h1>" + esc(P.name) + '</h1><div class="role">' + esc(P.role) + "</div>" +
+    '<ul class="contact">' +
+      (location ? "<li><b>Location:</b> " + esc(location) + "</li>" : "") +
+      (phone ? '<li><b>Phone:</b> <a href="tel:+' + esc(phoneDigits) + '">' + esc(phone) + "</a></li>" : "") +
+      (email ? '<li><b>Email:</b> <a href="mailto:' + esc(email) + '">' + esc(email) + "</a></li>" : "") +
+      (website ? '<li><b>Portfolio:</b> <a href="' + esc(website) + '">' + esc(short(website)) + "</a></li>" : "") +
+      (P.github ? '<li><b>GitHub:</b> <a href="https://github.com/' + esc(P.github) + '">github.com/' + esc(P.github) + "</a></li>" : "") +
+    "</ul></header>" +
+    "<section><h2>Profile</h2><p>" + esc(summary) + "</p></section>" +
+    (education ? "<section><h2>Education</h2>" + education + "</section>" : "") +
+    (skills.length ? '<section><h2>Skills</h2><div class="skills">' + skillGroup("code", "Technical") + skillGroup("design", "Design") + "</div></section>" : "") +
+    (projects ? "<section><h2>Projects</h2>" + projects + "</section>" : "") +
+    (achievements.length ? '<section><h2>Achievements & milestones</h2><ul class="list">' +
+      achievements.map((a) => "<li><b>" + niceDate(a.date) + ":</b> " + esc(a.text) + "</li>").join("") + "</ul></section>" : "") +
+    "<footer><span>References available on request.</span><span>" + (latest ? "Updated " + niceDate(latest) : "") + "</span></footer>";
+  document.title = String(P.name || "My").replace(/\s+/g, "-") + "-CV";
+}
+
+// If anything goes wrong, show a message instead of a blank page
+try { buildCV(); }
+catch (err) {
+  cv.innerHTML = '<h1 style="font-size:22px">The CV could not load</h1><p>' + esc(err.message) +
+    '</p><p class="muted">Check that cv.html is in the same folder as data.js, then refresh this page.</p>';
+}
+
+document.getElementById("dl").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>

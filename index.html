@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samson Ariba | Web developer & graphic designer</title>
+
+<!-- What Google shows under your name in search results -->
+<meta name="description" content="Samson Ariba: aspiring web developer and graphic designer from Kenya, studying BSc Computer Science at Maseno University. See my projects, skills and progress.">
+<meta name="author" content="Samson Ariba">
+<link rel="canonical" href="https://aribasamson7-arch.github.io/">
+<meta name="theme-color" content="#3b2fd6">
+
+<!-- The preview card when your link is shared on WhatsApp, LinkedIn, X, Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aribasamson7-arch.github.io/">
+<meta property="og:title" content="Samson Ariba | Web developer & graphic designer">
+<meta property="og:description" content="First-year Computer Science student at Maseno University, Kenya. See my projects, skills and progress.">
+<meta property="og:image" content="https://aribasamson7-arch.github.io/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Tab icon -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Applies your saved light/dark choice before the page draws (no flash) -->
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav><div class="wrap">
+  <a class="logo" href="#top">Samson<b>.</b></a>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#progress">Progress</a>
+    <button class="cta" type="button" data-contact="all">Contact</button>
+  </div>
+  <button class="theme" type="button" id="themeBtn" aria-label="Switch light or dark mode"></button>
+</div></nav>
+
+<!-- ============ HERO (top of page) ============ -->
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="hi"><i></i><span id="badge"></span></div>
+    <h1 id="name"></h1>
+    <div class="role" id="role"></div>
+    <p id="intro"></p>
+    <div class="btns">
+      <a class="btn p" href="#projects">See my work</a>
+      <button class="btn s" type="button" data-contact="all">Get in touch</button>
+      <a class="btn s" href="cv.html" target="_blank" rel="noopener">Download my CV</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="win">
+      <div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i><span>index.html</span></div>
+<div class="code"><span class="c">&lt;!-- my first portfolio --&gt;</span>
+<span class="t">&lt;section</span> <span class="a">class</span>=<span class="s">"me"</span><span class="t">&gt;</span>
+  <span class="t">&lt;h1&gt;</span>Samson Ariba<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;p&gt;</span>Web dev + design<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;p&gt;</span>Maseno University<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/section&gt;</span>
+
+<span class="t">.me</span> {
+  <span class="a">color</span>: <span class="s">#3b2fd6</span>;
+  <span class="a">padding</span>: <span class="s">2rem</span>;
+}<span class="cur"></span></div>
+    </div>
+    <div class="pen">Design ✦ Code</div>
+    <div class="sw"><b>Palette</b><i style="background:#3b2fd6"></i><i style="background:#c6f432"></i><i style="background:#ff7ab6"></i><i style="background:#15132a"></i></div>
+  </div>
+</div></header>
+
+<main>
+<!-- ============ ABOUT ============ -->
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>About me</h2>
+    <div id="aboutText"></div>
+  </div>
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<!-- ============ SKILLS ============ -->
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lead">Where I am right now. These bars keep growing as I learn.</p>
+  <div id="skillGroups"></div>
+</div></section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">Things I've built as I learn, newest first.</p>
+  <div class="pj" id="pj"></div>
+  <div class="btns"><a class="btn gh" id="ghAll" target="_blank" rel="noopener">See all my code on GitHub</a></div>
+</div></section>
+
+<!-- ============ PROGRESS TIMELINE ============ -->
+<section class="band progress" id="progress"><div class="wrap">
+  <h2>My progress</h2>
+  <p class="lead">Every project, skill and milestone on my journey so far.</p>
+  <ol class="tl" id="timeline"></ol>
+</div></section>
+
+<!-- ============ CONTACT ============ -->
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something <b>together.</b></h2>
+  <p class="lead">Open to learning opportunities, internships, student collaborations and small design or web projects.</p>
+  <div class="cl" id="cl"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Samson Ariba</span><span id="updated"></span></div></footer>
+
+<!-- ============ POP-UP (contact options) ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sh">
+    <button class="mx" type="button" id="mClose" aria-label="Close">×</button>
+    <h3 id="mTitle"></h3>
+    <div class="val" id="mSub"></div>
+    <div id="mOpts"></div>
+  </div>
+</div>
+
+<!-- data.js holds your content; script.js builds the page from it -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

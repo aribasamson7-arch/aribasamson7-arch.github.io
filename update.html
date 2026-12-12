@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio updater</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .up{max-width:760px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 18px}
+  .tabs button{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .tabs button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+  form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  label{font-weight:600;display:grid;gap:6px}
+  label small{font-weight:400;color:var(--mute)}
+  input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--vio);border-color:transparent}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+  .out{margin-top:22px;background:#15132a;color:#e6e4f7;border-radius:16px;overflow:hidden}
+  .out .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#1e1b38;flex-wrap:wrap}
+  .out .hd b{font-weight:600}
+  .out pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre}
+  .out button{font:600 15px Inter,sans-serif;min-height:40px;padding:8px 16px;border-radius:10px;border:0;background:var(--lime);color:#15132a;cursor:pointer}
+  .how{color:var(--mute);margin-top:14px}
+  .how code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:15px}
+</style>
+</head>
+<body>
+<header class="band hero" style="padding-block:36px"><div class="wrap">
+  <div>
+    <h1 style="font-size:clamp(32px,6vw,52px)">Portfolio updater</h1>
+    <p style="margin-top:12px">Finished a project or learned something new? Fill in the form, copy the code, and paste it into <b>data.js</b>. Your portfolio and your CV both update.</p>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap up">
+  <div class="tabs" role="tablist">
+    <button type="button" class="on" data-tab="project">New project</button>
+    <button type="button" data-tab="skill">New skill</button>
+    <button type="button" data-tab="milestone">Milestone</button>
+    <button type="button" data-tab="education">Education</button>
+  </div>
+
+  <!-- PROJECT -->
+  <form id="f-project">
+    <label>Project name<input id="p-title" placeholder="e.g. Weather app" required></label>
+    <div class="two">
+      <label>Type<select id="p-type"><option>Web app</option><option>Website</option><option>Design</option><option>Game</option><option>Other</option></select></label>
+      <label>Finished (month)<input id="p-date" type="month"></label>
+    </div>
+    <label>Short description<textarea id="p-desc" placeholder="What does it do? What did you learn?"></textarea></label>
+    <label>Tools used <small>Separate with commas, e.g. HTML, CSS, JavaScript</small><input id="p-tags"></label>
+    <label>Live link <small>Optional, e.g. https://aribasamson7-arch.github.io/weather-app/</small><input id="p-live" type="url"></label>
+    <label>Code link <small>Optional, e.g. https://github.com/aribasamson7-arch/weather-app</small><input id="p-code" type="url"></label>
+    <label>Screenshot file name <small>Optional. Put the image in the images folder, e.g. weather-app.jpg</small><input id="p-img"></label>
+  </form>
+
+  <!-- SKILL -->
+  <form id="f-skill" hidden>
+    <label>Skill name<input id="s-name" placeholder="e.g. JavaScript, Figma, Python"></label>
+    <div class="two">
+      <label>Type<select id="s-type"><option value="code">Coding</option><option value="design">Graphic design</option></select></label>
+      <label>Level<select id="s-level"><option value="1">1 – Just started</option><option value="2">2 – Beginner</option><option value="3">3 – Improving</option><option value="4">4 – Confident</option><option value="5">5 – Advanced</option></select></label>
+    </div>
+    <label>Started (month) <small>Optional. Adds it to your progress timeline.</small><input id="s-date" type="month"></label>
+    <label>What you can do with it<textarea id="s-note" placeholder="e.g. Making buttons and forms interactive."></textarea></label>
+  </form>
+
+  <!-- MILESTONE -->
+  <form id="f-milestone" hidden>
+    <label>Milestone<input id="m-title" placeholder="e.g. Finished my first online course"></label>
+    <label>Month<input id="m-date" type="month"></label>
+    <label>Details <small>Optional</small><textarea id="m-text"></textarea></label>
+  </form>
+
+  <!-- EDUCATION -->
+  <form id="f-education" hidden>
+    <label>School, college or platform<input id="e-school" placeholder="e.g. Maseno University, freeCodeCamp"></label>
+    <label>Course<input id="e-course" placeholder="e.g. BSc Computer Science, Responsive Web Design"></label>
+    <div class="two">
+      <label>Started (month)<input id="e-start" type="month"></label>
+      <label>Finished <small>Leave empty if still studying</small><input id="e-end" type="month"></label>
+    </div>
+    <label>Details <small>Optional</small><textarea id="e-note"></textarea></label>
+  </form>
+
+  <div class="out">
+    <div class="hd"><b id="where"></b><button type="button" id="copy">Copy code</button></div>
+    <pre id="code"></pre>
+  </div>
+  <p class="how" id="how"></p>
+  <p class="how">Then save data.js, check the site with Live Server, and push to GitHub. To improve an existing skill, just change its <code>level</code> number in data.js.</p>
+  <p class="how"><a href="index.html">← Back to my portfolio</a></p>
+</div></main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let tab = "project";
+
+// Makes text safe to put inside "quotes" in JavaScript
+const q = (s) => JSON.stringify(String(s || "").trim());
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+["p-date", "m-date", "e-start"].forEach((id) => { $(id).value = today(); });
+
+function build() {
+  let code = "", list = "";
+  if (tab === "project") {
+    list = "PROJECTS";
+    const tags = $("p-tags").value.split(",").map((t) => t.trim()).filter(Boolean);
+    const lines = [
+      "    title: " + q($("p-title").value || "My project"),
+      "    type: " + q($("p-type").value),
+      "    date: " + q($("p-date").value || today()),
+      "    description: " + q($("p-desc").value),
+      "    tags: [" + tags.map(q).join(", ") + "]"
+    ];
+    if ($("p-live").value.trim()) lines.push("    live: " + q($("p-live").value));
+    if ($("p-code").value.trim()) lines.push("    code: " + q($("p-code").value));
+    if ($("p-img").value.trim()) lines.push("    image: " + q("images/" + $("p-img").value.trim().replace(/^images\//, "")));
+    code = "  {\n" + lines.join(",\n") + "\n  },";
+  } else if (tab === "skill") {
+    list = "SKILLS";
+    code = "  { name: " + q($("s-name").value || "New skill") + ", type: " + q($("s-type").value) + ", level: " + $("s-level").value +
+      ($("s-date").value ? ", started: " + q($("s-date").value) : "") + ", note: " + q($("s-note").value) + " },";
+  } else if (tab === "education") {
+    list = "EDUCATION";
+    code = "  { school: " + q($("e-school").value || "School name") + ", course: " + q($("e-course").value || "Course name") +
+      ", start: " + q($("e-start").value || today()) + ", end: " + ($("e-end").value ? q($("e-end").value) : q("Present")) + ", note: " + q($("e-note").value) + " },";
+  } else {
+    list = "MILESTONES";
+    code = "  { date: " + q($("m-date").value || today()) + ", title: " + q($("m-title").value || "New milestone") + ", text: " + q($("m-text").value) + " },";
+  }
+  $("code").textContent = code;
+  $("where").textContent = "Paste into the " + list + " list";
+  $("how").innerHTML = "In <b>data.js</b>, find <code>const " + list + " = [</code> and paste this on the line right after it. The comma at the end keeps it separate from the next entry.";
+}
+
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  ["project", "skill", "milestone", "education"].forEach((t) => { $("f-" + t).hidden = t !== tab; });
+  build();
+}));
+document.addEventListener("input", build);
+document.querySelectorAll("form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+$("copy").addEventListener("click", () => {
+  navigator.clipboard.writeText($("code").textContent).then(
+    () => { $("copy").textContent = "Copied!"; setTimeout(() => { $("copy").textContent = "Copy code"; }, 1500); },
+    () => { $("copy").textContent = "Select the code and copy it"; }
+  );
+});
+build();
+</script>
+</body>
+</html>
