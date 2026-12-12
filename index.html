@@ -53,6 +53,7 @@
     <h1 id="name"></h1>
     <div class="role" id="role"></div>
     <p id="intro"></p>
+    <div class="now" id="now" hidden></div>
     <div class="btns">
       <a class="btn p" href="#projects">See my work</a>
       <button class="btn s" type="button" data-contact="all">Get in touch</button>
@@ -117,6 +118,20 @@
   <h2>Let's build something <b>together.</b></h2>
   <p class="lead">Open to learning opportunities, internships, student collaborations and small design or web projects.</p>
   <div class="cl" id="cl"></div>
+
+  <!-- Message form (appears once you add your Formspree ID in data.js) -->
+  <form class="msg" id="msgForm" hidden>
+    <h3>Send me a message</h3>
+    <p class="hint">It goes straight to my inbox. I'll reply by email.</p>
+    <div class="two">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label>Message<textarea name="message" required rows="5"></textarea></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+    <button class="btn p" type="submit">Send message</button>
+    <p class="status" id="msgStatus" role="status"></p>
+  </form>
 </div></section>
 </main>
 
