@@ -195,3 +195,23 @@ nav .links::-webkit-scrollbar{display:none}
 }
 @media(max-width:385px){nav .links a,nav .links button{padding-inline:5px;font-size:14px}nav .links .cta{padding-inline:9px}}
 @media(max-width:340px){nav .links a,nav .links button{padding-inline:3px;font-size:13px}nav .links .cta{padding-inline:7px}}
+/* currently learning badge */
+.now{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:8px 14px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff2e;color:#e6e4f7;font-size:15px}
+.now svg{width:20px;height:20px;flex:none;color:var(--lime)}
+.now b{font-weight:600;color:#fff}
+/* message form */
+.msg{margin-top:28px;max-width:760px;display:grid;gap:14px;background:#ffffff0a;border:1px solid #ffffff1c;border-radius:18px;padding:22px}
+.msg h3{font-size:22px;color:#fff}
+.msg .hint{color:#b9b5d9;margin:-8px 0 0;font-size:15px}
+.msg .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.msg .two{grid-template-columns:minmax(0,1fr)}}
+.msg label{display:grid;gap:6px;font-weight:600;font-size:15px;color:#e6e4f7}
+.msg input,.msg textarea{font:16px Inter,sans-serif;color:#fff;background:#0f0d1a;border:1px solid #ffffff2e;border-radius:10px;padding:11px 12px;width:100%}
+.msg textarea{resize:vertical;min-height:120px}
+.msg input:focus,.msg textarea:focus{outline:2px solid var(--lime);border-color:transparent}
+.msg .btn{justify-self:start}
+.msg .btn:disabled{opacity:.6;cursor:wait}
+.msg .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.msg .status{margin:0;font-size:15px}
+.msg .status.ok{color:var(--lime)}
+.msg .status.bad{color:#ff9cc8}
