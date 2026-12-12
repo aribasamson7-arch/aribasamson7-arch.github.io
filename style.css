@@ -182,3 +182,16 @@ body.locked{overflow:hidden}
 @media print{.reveal{opacity:1;transform:none}}
 /* education in timeline */
 .k-education{background:#7fd8ff38;color:light-dark(#00668a,#7fd8ff)}
+/* phones: logo + theme button on top, menu links on a second row */
+nav .logo{flex:1 0 auto}
+nav .links{scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+@media(max-width:700px){
+  html{scroll-padding-top:110px}
+  nav .wrap{flex-wrap:wrap;gap:0 8px;padding-top:6px}
+  nav .links{order:3;flex-basis:100%;justify-content:space-between;gap:2px;padding-bottom:8px;margin-inline:-6px}
+  nav .links a,nav .links button{padding:8px 7px;font-size:15px}
+  nav .links .cta{padding-inline:12px}
+}
+@media(max-width:385px){nav .links a,nav .links button{padding-inline:5px;font-size:14px}nav .links .cta{padding-inline:9px}}
+@media(max-width:340px){nav .links a,nav .links button{padding-inline:3px;font-size:13px}nav .links .cta{padding-inline:7px}}
