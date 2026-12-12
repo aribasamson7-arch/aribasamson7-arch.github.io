@@ -49,6 +49,8 @@ const ICON = {
   doc: svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>'),
   copy: svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
   gh: svg('<path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/>'),
+  li: svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7v.01M12 16v-6M12 13a2.5 2.5 0 0 1 5 0v3"/>'),
+  book: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>'),
   sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   moon: svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
   ext: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>')
@@ -130,6 +132,7 @@ $("cl").innerHTML =
   '<button class="ci" type="button" data-contact="phone">' + ICON.phone + "<div><small>Phone / WhatsApp</small><span>" + esc(CONTACT.phoneHidden()) + '</span></div><span class="go">Options</span></button>' +
   '<button class="ci" type="button" data-contact="mail">' + ICON.mail + "<div><small>Email</small><span>" + esc(CONTACT.emailHidden()) + '</span></div><span class="go">Options</span></button>' +
   '<a class="ci" href="https://github.com/' + esc(PROFILE.github) + '" target="_blank" rel="noopener">' + ICON.gh + "<div><small>GitHub</small><span>github.com/" + esc(PROFILE.github) + '</span></div><span class="go">Open</span></a>' +
+  (PROFILE.linkedin ? '<a class="ci" href="' + esc(PROFILE.linkedin) + '" target="_blank" rel="noopener">' + ICON.li + '<div><small>LinkedIn</small><span>Connect with me</span></div><span class="go">Open</span></a>' : "") +
   '<a class="ci" href="cv.html" target="_blank" rel="noopener">' + ICON.doc + '<div><small>CV</small><span>My up-to-date CV (PDF)</span></div><span class="go">Download</span></a>';
 
 /* ---------- CONTACT POP-UP ---------- */
@@ -141,12 +144,13 @@ function options() {
     gmail: { href: "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONTACT.email()), icon: ICON.mail, title: "Write in Gmail", sub: "Opens a new Gmail message to me" },
     mailto:{ href: "mailto:" + CONTACT.email(), icon: ICON.mail, title: "Other email app", sub: "Uses your default mail app" },
     gh:    { href: "https://github.com/" + PROFILE.github, icon: ICON.gh, title: "GitHub", sub: "See my code and projects" },
+    li:    { href: PROFILE.linkedin, icon: ICON.li, title: "LinkedIn", sub: "Connect with me on LinkedIn" },
     cnum:  { copy: CONTACT.phone(), icon: ICON.copy, title: "Copy number", sub: "Copies my number to your clipboard" },
     cmail: { copy: CONTACT.email(), icon: ICON.copy, title: "Copy email address", sub: "Copies my email to your clipboard" }
   };
 }
 const SHEETS = {
-  all:   { title: "Get in touch", sub: "Pick the easiest way to reach me.", opts: ["wa", "call", "gmail", "gh"] },
+  all:   { title: "Get in touch", sub: "Pick the easiest way to reach me.", opts: ["wa", "call", "gmail"].concat(PROFILE.linkedin ? ["li"] : [], ["gh"]) },
   phone: { title: "Call or WhatsApp me", sub: CONTACT.phoneHidden(), opts: ["call", "wa", "cnum"] },
   mail:  { title: "Email me", sub: CONTACT.emailHidden(), opts: ["gmail", "mailto", "cmail"] }
 };
@@ -201,6 +205,45 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 navLinks.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
 
+/* ---------- "currently learning" badge ---------- */
+const learning = PROFILE.currentlyLearning || [];
+if (learning.length) {
+  $("now").innerHTML = ICON.book + "<span><b>Currently learning:</b> " + learning.map(esc).join(", ") + "</span>";
+  $("now").hidden = false;
+}
+
+/* ---------- message form (Formspree) ---------- */
+const SET = typeof SETTINGS !== "undefined" ? SETTINGS : {};
+if (SET.formspree) {
+  const form = $("msgForm"), status = $("msgStatus");
+  form.hidden = false;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector("button");
+    btn.disabled = true; btn.textContent = "Sending…"; status.className = "status"; status.textContent = "";
+    try {
+      const res = await fetch("https://formspree.io/f/" + encodeURIComponent(SET.formspree), {
+        method: "POST", body: new FormData(form), headers: { Accept: "application/json" }
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.className = "status ok"; status.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
+    } catch (err) {
+      status.className = "status bad"; status.textContent = "Sorry, it didn't send. Please try again, or use WhatsApp or email above.";
+    }
+    btn.disabled = false; btn.textContent = "Send message";
+  });
+}
+
+/* ---------- visitor counter (GoatCounter) ---------- */
+if (SET.goatcounter && !/^(localhost|127\.|$)/.test(location.hostname)) {   // only counts on the live site
+  const gc = document.createElement("script");
+  gc.async = true;
+  gc.src = "https://gc.zgo.at/count.js";
+  gc.dataset.goatcounter = "https://" + SET.goatcounter + ".goatcounter.com/count";
+  document.body.appendChild(gc);
+}
+
 /* ---------- light / dark mode button ---------- */
 const root = document.documentElement;
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -217,7 +260,7 @@ showThemeIcon();
 
 /* ---------- fade sections in as you scroll ---------- */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const items = document.querySelectorAll("main h2, main .lead, .fact, .gt, .skc, .pjc, .tl li, .ci");
+  const items = document.querySelectorAll("main h2, main .lead, .fact, .gt, .skc, .pjc, .tl li, .ci, .msg:not([hidden])");
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
