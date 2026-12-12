@@ -124,7 +124,7 @@ function build() {
     ];
     if ($("p-live").value.trim()) lines.push("    live: " + q($("p-live").value));
     if ($("p-code").value.trim()) lines.push("    code: " + q($("p-code").value));
-    if ($("p-img").value.trim()) lines.push("    image: " + q("images/" + $("p-img").value.trim().replace(/^images\//, "")));
+    if ($("p-img").value.trim()) lines.push("    image: " + q($("p-img").value.trim().replace(/^images\//, "")));
     code = "  {\n" + lines.join(",\n") + "\n  },";
   } else if (tab === "skill") {
     list = "SKILLS";
