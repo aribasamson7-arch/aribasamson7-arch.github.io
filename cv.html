@@ -104,6 +104,10 @@ function buildCV() {
   const website = P.website || (P.github ? "https://" + P.github + ".github.io" : "");
   const location = P.location || ((P.facts || []).find((f) => f.label === "Based in") || {}).value || "";
 
+  const learning = P.currentlyLearning || [];
+  const languages = P.languages || [];
+  const interests = P.interests || [];
+
   // ---------- professional summary: your About text ----------
   const summary = (P.about && P.about.length ? P.about : [P.intro || ""]).join(" ");
 
@@ -154,14 +158,19 @@ function buildCV() {
       (phone ? '<li><b>Phone:</b> <a href="tel:+' + esc(phoneDigits) + '">' + esc(phone) + "</a></li>" : "") +
       (email ? '<li><b>Email:</b> <a href="mailto:' + esc(email) + '">' + esc(email) + "</a></li>" : "") +
       (website ? '<li><b>Portfolio:</b> <a href="' + esc(website) + '">' + esc(short(website)) + "</a></li>" : "") +
+      (P.linkedin ? '<li><b>LinkedIn:</b> <a href="' + esc(P.linkedin) + '">' + esc(short(P.linkedin).replace(/^www\./, "")) + "</a></li>" : "") +
       (P.github ? '<li><b>GitHub:</b> <a href="https://github.com/' + esc(P.github) + '">github.com/' + esc(P.github) + "</a></li>" : "") +
     "</ul></header>" +
     "<section><h2>Profile</h2><p>" + esc(summary) + "</p></section>" +
     (education ? "<section><h2>Education</h2>" + education + "</section>" : "") +
-    (skills.length ? '<section><h2>Skills</h2><div class="skills">' + skillGroup("code", "Technical") + skillGroup("design", "Design") + "</div></section>" : "") +
+    (skills.length ? '<section><h2>Skills</h2><div class="skills">' + skillGroup("code", "Technical") + skillGroup("design", "Design") + "</div>" +
+      (learning.length ? '<p class="muted" style="margin-top:8px"><b>Currently learning:</b> ' + learning.map(esc).join(", ") + "</p>" : "") + "</section>" : "") +
     (projects ? "<section><h2>Projects</h2>" + projects + "</section>" : "") +
     (achievements.length ? '<section><h2>Achievements & milestones</h2><ul class="list">' +
       achievements.map((a) => "<li><b>" + niceDate(a.date) + ":</b> " + esc(a.text) + "</li>").join("") + "</ul></section>" : "") +
+    ((languages.length || interests.length) ? '<section><h2>Languages & interests</h2>' +
+      (languages.length ? "<p><b>Languages:</b> " + languages.map(esc).join(", ") + "</p>" : "") +
+      (interests.length ? "<p><b>Interests:</b> " + interests.map(esc).join(", ") + "</p>" : "") + "</section>" : "") +
     "<footer><span>References available on request.</span><span>" + (latest ? "Updated " + niceDate(latest) : "") + "</span></footer>";
   document.title = String(P.name || "My").replace(/\s+/g, "-") + "-CV";
 }
