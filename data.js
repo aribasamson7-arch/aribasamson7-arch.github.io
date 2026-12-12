@@ -45,7 +45,33 @@ const PROFILE = {
   phone: ["254", "797", "400", "495"],
   email: ["aribasamson7", "gmail.com"],
 
-  github: "aribasamson7-arch"
+  github: "aribasamson7-arch",
+
+  /* Your LinkedIn profile link, e.g. "https://www.linkedin.com/in/samson-ariba"
+     Leave it as "" until you have one: the LinkedIn button stays hidden. */
+  linkedin: "",
+
+  /* Shown as "Currently learning" at the top of the site and on your CV. */
+  currentlyLearning: ["JavaScript"],
+
+  /* Shown on your CV. Change or add to these. */
+  languages: ["English", "Kiswahili"],
+  interests: ["Web design", "Graphic design", "Learning new technologies"]
+};
+
+
+/* ---------- SITE SETTINGS (free services) ----------
+   formspree:   your Formspree form ID, so visitors can message you from the site.
+                Sign up free at formspree.io, create a form, and copy the ID
+                from the form's link (https://formspree.io/f/THIS-PART).
+                Leave "" to hide the message form.
+   goatcounter: your GoatCounter code, to count visitors.
+                Sign up free at goatcounter.com, choose a code (e.g. "samsonariba")
+                and put it here. See your visitors at https://CODE.goatcounter.com
+                Leave "" to turn counting off.                                  */
+const SETTINGS = {
+  formspree: "",
+  goatcounter: ""
 };
 
 
