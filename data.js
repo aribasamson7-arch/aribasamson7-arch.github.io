@@ -70,7 +70,7 @@ const PROFILE = {
                 and put it here. See your visitors at https://CODE.goatcounter.com
                 Leave "" to turn counting off.                                  */
 const SETTINGS = {
-  formspree: "",
+  formspree: "xbgyojjw",
   goatcounter: ""
 };
 
